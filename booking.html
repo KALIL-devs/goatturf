@@ -734,7 +734,11 @@
   <!-- ══════════ SCRIPTS ══════════ -->
   <script>
     // ── Config ──
-    const API_URL = 'http://localhost:5000';
+    // Dynamically determine the backend URL to allow access from any platform (e.g. mobile on LAN)
+    const hostname = window.location.hostname;
+    // Only use local backend if we are served from a local web server (localhost, 127.0.0.1, or local IP)
+    const isLocal = hostname === 'localhost' || hostname === '127.0.0.1' || (hostname && hostname.match(/^[0-9.]+$/));
+    const API_URL = isLocal ? 'http://' + hostname + ':5000' : 'https://goat-turf-1ek4.onrender.com';
     const PRICE_PER_HOUR = { cricket: 1000, football: 1000 };
 
     // ── DOM Elements ──
@@ -1049,7 +1053,7 @@
           },
           modal: {
             ondismiss: function () {
-              showToast('Payment cancelled. Your slot is held for 10 minutes.', 'info', 5000);
+              showToast('Payment cancelled.', 'info', 5000);
               resetBtn();
             },
           },
